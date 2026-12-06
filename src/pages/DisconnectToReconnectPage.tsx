@@ -5,10 +5,10 @@ import { DtrHero } from '../components/disconnect/DtrHero';
 import { DtrManifesto, DtrStage, DtrStory } from '../components/disconnect/DtrStory';
 import { useDtrMotion } from '../components/disconnect/useDtrMotion';
 import { dtrContent, dtrDefaultLocale, dtrLocales, type DtrLocale } from '../content/disconnectToReconnect';
+import { upcomingEventsWhatsAppUrl } from '../content/upcomingEventsContact';
 import '../components/disconnect/disconnect.css';
 
 const localeStorageKey = 'disconnect-to-reconnect-locale';
-const upcomingHref = '/the-inner-compass-workshop';
 const pageTitle = 'Disconnect to Reconnect — Sharing Time Malaysia | Pesan Cinta';
 
 function isDtrLocale(value: string | null | undefined): value is DtrLocale {
@@ -68,7 +68,7 @@ export function DisconnectToReconnectPage() {
       <DtrHero
         content={content.hero}
         homeLabel={content.homeLabel}
-        upcomingHref={upcomingHref}
+        upcomingHref={upcomingEventsWhatsAppUrl}
         locale={locale}
         languageLabel={content.languageLabel}
         onLocaleChange={setLocale}
@@ -79,7 +79,7 @@ export function DisconnectToReconnectPage() {
         <DtrStage content={content.stage} />
         <DtrFaces content={content.faces} />
         <DtrGallery content={content.gallery} onLightboxChange={handleLightboxChange} />
-        <DtrClosing content={content.closing} upcomingHref={upcomingHref} homeHref={`/?lang=${locale}`} />
+        <DtrClosing content={content.closing} upcomingHref={upcomingEventsWhatsAppUrl} homeHref={`/?lang=${locale}`} />
       </main>
       <DtrFooter
         content={content.footer}

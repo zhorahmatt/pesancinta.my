@@ -116,6 +116,8 @@ export function DtrHero({ content, homeLabel, upcomingHref, locale, languageLabe
             <a
               className="dtr-button dtr-button-ghost"
               href={upcomingHref}
+              target="_blank"
+              rel="noopener noreferrer"
               data-hero-cta
               onClick={() => trackCtaClick({ location: 'dtr-hero', target: 'upcoming-events' })}
             >

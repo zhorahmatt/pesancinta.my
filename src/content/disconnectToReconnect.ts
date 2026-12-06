@@ -179,7 +179,7 @@ export const dtrContent: Record<DtrLocale, DtrContent> = {
     recapLabel: 'Rekap Acara',
     homeLabel: 'Laman utama Pesan Cinta',
     hero: {
-      kicker: 'Sharing Time Malaysia',
+      kicker: 'Pesan Cinta Hanan Attaki',
       status: 'Rekap acara',
       headline: { first: 'Disconnect', second: 'to Reconnect.' },
       subheadline:
@@ -273,7 +273,7 @@ export const dtrContent: Record<DtrLocale, DtrContent> = {
     recapLabel: 'Rekap Acara',
     homeLabel: 'Beranda Pesan Cinta',
     hero: {
-      kicker: 'Sharing Time Malaysia',
+      kicker: 'Pesan Cinta Hanan Attaki',
       status: 'Rekap acara',
       headline: { first: 'Disconnect', second: 'to Reconnect.' },
       subheadline:

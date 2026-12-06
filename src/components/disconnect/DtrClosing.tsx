@@ -30,6 +30,8 @@ export function DtrClosing({ content, upcomingHref, homeHref }: DtrClosingProps)
           <a
             className="dtr-button dtr-button-primary"
             href={upcomingHref}
+            target="_blank"
+            rel="noopener noreferrer"
             data-dtr-item
             data-dtr-magnetic
             onClick={() => trackCtaClick({ location: 'dtr-closing', target: 'upcoming-events' })}
