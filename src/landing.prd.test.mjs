@@ -34,6 +34,31 @@ test('routing maps home and workshop pages', () => {
   assert.match(workshop, /data\.layout/);
 });
 
+test('Disconnect to Reconnect recap page is routed and self-contained', () => {
+  const app = read('./App.tsx');
+  const page = read('./pages/DisconnectToReconnectPage.tsx');
+  const content = read('./content/disconnectToReconnect.ts');
+  const motion = read('./components/disconnect/useDtrMotion.ts');
+  const entry = read('../disconnect-to-reconnect/index.html');
+  const vercel = JSON.parse(read('../vercel.json'));
+
+  assert.match(app, /\/disconnect-to-reconnect/);
+  assert.match(app, /<DisconnectToReconnectPage \/>/);
+  assert.match(entry, /og:image" content="https:\/\/pesancinta\.my\/disconnect-to-reconnect\/og\.jpg"/);
+  assert.ok(vercel.rewrites.some((rule) => rule.source === '/disconnect-to-reconnect'));
+
+  // Bilingual copy with the same shape, and the gallery anchor the hero CTA uses.
+  assert.match(content, /export const dtrLocales: readonly DtrLocale\[\] = \['ms', 'id'\]/);
+  assert.match(page, /dtrContent\[locale\]/);
+  assert.match(read('./components/disconnect/DtrGallery.tsx'), /id="galeri"/);
+
+  // One smooth-scroll engine (Lenis) driven by GSAP, switched off for reduced motion.
+  assert.match(motion, /from 'lenis'/);
+  assert.match(motion, /prefers-reduced-motion: reduce/);
+  assert.match(motion, /lenis\.on\('scroll', ScrollTrigger\.update\)/);
+  assert.doesNotMatch(motion, /locomotive/i);
+});
+
 test('Pesan Cinta home content is bilingual and CMS-ready', () => {
   const home = read('./pages/PesanCintaHomePage.tsx');
   const homeContent = read('./content/pesanCintaHome.ts');

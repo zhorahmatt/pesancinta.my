@@ -9,6 +9,14 @@
       "destination": "/the-inner-compass-workshop/index.html"
     },
     {
+      "source": "/disconnect-to-reconnect",
+      "destination": "/disconnect-to-reconnect/index.html"
+    },
+    {
+      "source": "/disconnect-to-reconnect/",
+      "destination": "/disconnect-to-reconnect/index.html"
+    },
+    {
       "source": "/uploads/:file*",
       "destination": "/uploads/:file*"
     },

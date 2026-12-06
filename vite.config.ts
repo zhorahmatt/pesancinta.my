@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         home: resolve(__dirname, 'index.html'),
         workshop: resolve(__dirname, 'the-inner-compass-workshop/index.html'),
+        disconnectToReconnect: resolve(__dirname, 'disconnect-to-reconnect/index.html'),
       },
     },
   },
