@@ -109,7 +109,6 @@ export type TksContent = {
   homeLabel: string;
   hero: {
     kicker: string;
-    status: string;
     /** The title is set in two lines; the question mark is drawn separately. */
     titleLines: readonly [string, string];
     subheadline: string;
@@ -178,7 +177,6 @@ export const tksContent: Record<TksLocale, TksContent> = {
     homeLabel: 'Laman utama Pesan Cinta',
     hero: {
       kicker: 'Pesan Cinta Hanan Attaki',
-      status: 'Rekap acara',
       titleLines: ['Tuhan,', 'Kenapa Saya'],
       subheadline: 'Satu malam di Kota Kinabalu untuk soalan yang paling jarang kita ucapkan dengan lantang.',
       facts: [
@@ -278,7 +276,6 @@ export const tksContent: Record<TksLocale, TksContent> = {
     homeLabel: 'Beranda Pesan Cinta',
     hero: {
       kicker: 'Pesan Cinta Hanan Attaki',
-      status: 'Rekap acara',
       titleLines: ['Tuhan,', 'Kenapa Saya'],
       subheadline: 'Satu malam di Kota Kinabalu untuk pertanyaan yang paling jarang kita ucapkan dengan lantang.',
       facts: [

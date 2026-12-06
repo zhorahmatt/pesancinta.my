@@ -59,10 +59,9 @@ export function DtrHero({ content, homeLabel, upcomingHref, locale, languageLabe
 
         <div className="dtr-hero-main">
           <div className="dtr-hero-kicker-row" data-hero-kicker>
-            <p className="dtr-hero-kicker">{content.kicker}</p>
-            <p className="dtr-status">
-              <span className="dtr-status-dot" aria-hidden="true" />
-              {content.status}
+            <p className="dtr-hero-kicker">
+              <span className="dtr-hero-kicker-dot" aria-hidden="true" />
+              {content.kicker}
             </p>
           </div>
           <h1 className="dtr-hero-title" aria-label={`${first} ${second}`}>

@@ -118,7 +118,6 @@ export type DtrContent = {
   homeLabel: string;
   hero: {
     kicker: string;
-    status: string;
     headline: { first: string; second: string };
     subheadline: string;
     facts: { label: string; value: string }[];
@@ -180,7 +179,6 @@ export const dtrContent: Record<DtrLocale, DtrContent> = {
     homeLabel: 'Laman utama Pesan Cinta',
     hero: {
       kicker: 'Pesan Cinta Hanan Attaki',
-      status: 'Rekap acara',
       headline: { first: 'Disconnect', second: 'to Reconnect.' },
       subheadline:
         'Disconnect untuk kembali connect. Satu petang di Kuala Lumpur, sebuah ballroom yang penuh, dan satu jemputan untuk berhenti sejenak lalu mendengar semula.',
@@ -274,7 +272,6 @@ export const dtrContent: Record<DtrLocale, DtrContent> = {
     homeLabel: 'Beranda Pesan Cinta',
     hero: {
       kicker: 'Pesan Cinta Hanan Attaki',
-      status: 'Rekap acara',
       headline: { first: 'Disconnect', second: 'to Reconnect.' },
       subheadline:
         'Disconnect untuk kembali connect. Satu sore di Kuala Lumpur, sebuah ballroom yang penuh, dan satu ajakan untuk berhenti sejenak lalu mendengar kembali.',

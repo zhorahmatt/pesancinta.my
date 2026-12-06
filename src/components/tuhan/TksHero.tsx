@@ -31,10 +31,9 @@ export function TksHero({ content, homeLabel, locale, languageLabel, onLocaleCha
 
         <div className="tks-hero-main">
           <div className="tks-hero-kicker-row" data-hero-kicker>
-            <p className="tks-hero-kicker">{content.kicker}</p>
-            <p className="tks-status">
-              <span className="tks-status-dot" aria-hidden="true" />
-              {content.status}
+            <p className="tks-hero-kicker">
+              <span className="tks-hero-kicker-dot" aria-hidden="true" />
+              {content.kicker}
             </p>
           </div>
           <h1 className="tks-hero-title" aria-label={`${first} ${second}?`}>

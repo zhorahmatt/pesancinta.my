@@ -376,27 +376,23 @@
 }
 
 .tks-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  /* Letter-spacing trails the last letter, so the right padding is smaller. */
+  padding: 0.5rem 0.75rem 0.5rem 0.95rem;
+  border: 1px solid var(--tks-line);
+  border-radius: 999px;
+  background: rgb(5 9 21 / 0.45);
   color: var(--tks-glow);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-.tks-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--tks-line);
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.tks-status-dot {
+.tks-hero-kicker-dot {
+  flex: none;
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 50%;
