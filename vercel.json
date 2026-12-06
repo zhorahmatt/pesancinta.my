@@ -17,6 +17,14 @@
       "destination": "/disconnect-to-reconnect/index.html"
     },
     {
+      "source": "/tuhan-kenapa-saya",
+      "destination": "/tuhan-kenapa-saya/index.html"
+    },
+    {
+      "source": "/tuhan-kenapa-saya/",
+      "destination": "/tuhan-kenapa-saya/index.html"
+    },
+    {
       "source": "/uploads/:file*",
       "destination": "/uploads/:file*"
     },

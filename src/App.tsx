@@ -12,6 +12,7 @@ const RegistrationsPage = lazy(() => import('./pages/admin/RegistrationsPage').t
 const WorkshopEditorPage = lazy(() => import('./pages/admin/WorkshopEditorPage').then((module) => ({ default: module.WorkshopEditorPage })));
 const DashboardPage = lazy(() => import('./pages/admin/DashboardPage').then((module) => ({ default: module.DashboardPage })));
 const UsersPage = lazy(() => import('./pages/admin/UsersPage').then((module) => ({ default: module.UsersPage })));
+const TuhanKenapaSayaPage = lazy(() => import('./pages/TuhanKenapaSayaPage').then((module) => ({ default: module.TuhanKenapaSayaPage })));
 const DisconnectToReconnectPage = lazy(() => import('./pages/DisconnectToReconnectPage').then((module) => ({ default: module.DisconnectToReconnectPage })));
 const WorkshopPublicPage = lazy(() => import('./pages/WorkshopPublicPage').then((module) => ({ default: module.WorkshopPublicPage })));
 
@@ -95,6 +96,14 @@ export default function App() {
 
   if (window.location.pathname === '/the-inner-compass-workshop') {
     return <InnerCompassWorkshopPage />;
+  }
+
+  if (window.location.pathname.replace(/\/$/, '') === '/tuhan-kenapa-saya') {
+    return (
+      <Suspense fallback={<RouteLoader />}>
+        <TuhanKenapaSayaPage />
+      </Suspense>
+    );
   }
 
   if (window.location.pathname.replace(/\/$/, '') === '/disconnect-to-reconnect') {

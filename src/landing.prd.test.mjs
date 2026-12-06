@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const exists = (path) => existsSync(new URL(path, import.meta.url));
 
 test('routing maps home and workshop pages', () => {
   const app = read('./App.tsx');
@@ -32,6 +33,40 @@ test('routing maps home and workshop pages', () => {
   assert.match(workshop, /fetchInnerCompassContent/);
   assert.match(workshop, /pillars: <WorkshopPillars content=\{content\.pillars\} \/>/);
   assert.match(workshop, /data\.layout/);
+});
+
+test('Tuhan, Kenapa Saya? recap page is routed and self-contained', () => {
+  const app = read('./App.tsx');
+  const page = read('./pages/TuhanKenapaSayaPage.tsx');
+  const content = read('./content/tuhanKenapaSaya.ts');
+  const motion = read('./components/tuhan/useTksMotion.ts');
+  const entry = read('../tuhan-kenapa-saya/index.html');
+  const vercel = JSON.parse(read('../vercel.json'));
+
+  assert.match(app, /\/tuhan-kenapa-saya/);
+  assert.match(app, /<TuhanKenapaSayaPage \/>/);
+  assert.match(entry, /og:image" content="https:\/\/pesancinta\.my\/tuhan-kenapa-saya\/og\.jpg"/);
+  assert.ok(vercel.rewrites.some((rule) => rule.source === '/tuhan-kenapa-saya'));
+
+  // Bilingual copy, and the anchors the hero CTAs point at.
+  assert.match(content, /export const tksLocales: readonly TksLocale\[\] = \['ms', 'id'\]/);
+  assert.match(page, /tksContent\[locale\]/);
+  assert.match(read('./components/tuhan/TksGallery.tsx'), /id="galeri"/);
+  assert.match(read('./components/tuhan/TksNight.tsx'), /id="malam-itu"/);
+
+  // Every photo the page references exists in both sizes.
+  const photoIds = [...new Set(content.match(/tks-\d{3}/g))];
+  assert.ok(photoIds.length >= 50);
+  for (const id of photoIds) {
+    assert.ok(exists(`../public/tuhan-kenapa-saya/${id}-lg.webp`), `${id}-lg.webp is missing`);
+    assert.ok(exists(`../public/tuhan-kenapa-saya/${id}-sm.webp`), `${id}-sm.webp is missing`);
+  }
+
+  // One smooth-scroll engine (Lenis) driven by GSAP, switched off for reduced motion.
+  assert.match(motion, /from 'lenis'/);
+  assert.match(motion, /prefers-reduced-motion: reduce/);
+  assert.match(motion, /lenis\.on\('scroll', ScrollTrigger\.update\)/);
+  assert.doesNotMatch(motion, /locomotive/i);
 });
 
 test('Disconnect to Reconnect recap page is routed and self-contained', () => {

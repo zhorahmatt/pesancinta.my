@@ -1,0 +1,1287 @@
+/*
+ * "Tuhan, Kenapa Saya?" recap page.
+ * A night page: near-black indigo lit by stage blue, with the brand gold kept
+ * for the question mark and primary actions. The closing section fades into a
+ * pale morning, so the last screens are ink on cream.
+ * Everything is scoped to .tks so nothing leaks into the other pages.
+ */
+
+.tks {
+  --tks-night: #050915;
+  --tks-indigo: #0a1230;
+  --tks-panel: #101c44;
+  --tks-blue: #3d7dff;
+  --tks-glow: #9dbcff;
+  --tks-gold: #f3c651;
+  --tks-dawn: #f5eddf;
+  --tks-ink: #0b1530;
+  --tks-text: rgba(236, 241, 255, 0.94);
+  --tks-muted: rgba(205, 216, 245, 0.68);
+  --tks-line: rgba(157, 188, 255, 0.2);
+  --tks-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --tks-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tks-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --tks-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--tks-night);
+  color: var(--tks-text);
+  font-family: var(--tks-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tks ::selection {
+  background: var(--tks-gold);
+  color: #1a1304;
+}
+
+.tks :focus-visible {
+  outline: 2px solid var(--tks-gold);
+  outline-offset: 3px;
+}
+
+.tks-closing :focus-visible,
+.tks-footer :focus-visible {
+  outline-color: var(--tks-ink);
+}
+
+.tks-skip {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  background: var(--tks-gold);
+  color: #1a1304;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.tks-skip:focus-visible {
+  transform: none;
+}
+
+.tks-wrap {
+  width: min(100% - 2 * var(--tks-gutter), 1240px);
+  margin-inline: auto;
+}
+
+.tks-section {
+  position: relative;
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+#malam-itu,
+#galeri {
+  scroll-margin-top: 0;
+}
+
+/* ── Type ─────────────────────────────────────────────────────────── */
+
+.tks-h2 {
+  font-family: var(--tks-serif);
+  font-size: clamp(2.1rem, 5.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tks-h3 {
+  font-family: var(--tks-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.tks-body {
+  max-width: 46ch;
+  color: var(--tks-muted);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.tks-lead {
+  font-family: var(--tks-serif);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.42;
+}
+
+.tks-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  color: var(--tks-glow);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.tks-eyebrow-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--tks-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.tks-eyebrow-index::after {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.tks-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for descenders and italic overhang inside the mask. */
+  margin-bottom: -0.14em;
+  padding-right: 0.05em;
+  padding-bottom: 0.14em;
+  vertical-align: top;
+}
+
+.tks-word {
+  display: inline-block;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+
+.tks-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.tks-button-primary {
+  background: var(--tks-gold);
+  color: #1a1304;
+}
+
+.tks-button-primary:hover {
+  background: #ffd978;
+}
+
+.tks-button-ghost {
+  border-color: rgba(236, 241, 255, 0.34);
+  background: rgba(5, 9, 21, 0.3);
+  color: var(--tks-text);
+}
+
+.tks-button-ghost:hover {
+  border-color: var(--tks-text);
+  background: rgba(236, 241, 255, 0.1);
+}
+
+.tks-button-ink {
+  background: var(--tks-ink);
+  color: var(--tks-dawn);
+}
+
+.tks-button-ink:hover {
+  background: #17265a;
+}
+
+.tks-button-outline {
+  border-color: rgba(11, 21, 48, 0.36);
+  color: var(--tks-ink);
+}
+
+.tks-button-outline:hover {
+  border-color: var(--tks-ink);
+  background: rgba(11, 21, 48, 0.06);
+}
+
+.tks-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 0.5rem;
+  color: var(--tks-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 21, 48, 0.3);
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.3s ease;
+}
+
+.tks-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.tks-arrow {
+  flex: none;
+  transition: transform 0.4s var(--tks-ease);
+}
+
+.tks-button:hover .tks-arrow,
+.tks-link:hover .tks-arrow {
+  transform: translateX(4px);
+}
+
+.tks-hero-actions .tks-button:hover .tks-arrow {
+  transform: translateY(3px);
+}
+
+/* ── Language toggle and logo ─────────────────────────────────────── */
+
+.tks-logo {
+  display: inline-block;
+}
+
+.tks-logo img {
+  width: auto;
+  height: 2.5rem;
+}
+
+.tks-lang {
+  display: inline-flex;
+  padding: 0.2rem;
+  border: 1px solid var(--tks-line);
+  border-radius: 999px;
+  background: rgba(5, 9, 21, 0.4);
+}
+
+.tks-lang button {
+  min-width: 2.75rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  color: var(--tks-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.tks-lang button:hover {
+  color: var(--tks-text);
+}
+
+.tks-lang button[aria-pressed='true'] {
+  background: var(--tks-text);
+  color: var(--tks-night);
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────── */
+
+.tks-hero {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--tks-night);
+}
+
+.tks-hero-media {
+  position: absolute;
+  inset: -6% 0;
+  z-index: -3;
+}
+
+.tks-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+/* --sx / --sy place the spotlight, --sr is its radius in vmax. */
+.tks-hero-dark {
+  --sx: 50%;
+  --sy: 34%;
+  --sr: 46;
+
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    circle at var(--sx) var(--sy),
+    rgba(5, 9, 21, 0) 0,
+    rgba(5, 9, 21, 0.2) calc(var(--sr) * 0.45vmax),
+    rgba(5, 9, 21, 0.78) calc(var(--sr) * 1vmax),
+    rgba(5, 9, 21, 0.92) calc(var(--sr) * 1.6vmax)
+  );
+}
+
+.tks-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 9, 21, 0.6) 0,
+    rgba(5, 9, 21, 0) 16%,
+    rgba(5, 9, 21, 0.5) 38%,
+    rgba(5, 9, 21, 0.86) 58%,
+    rgba(5, 9, 21, 0.95) 80%,
+    var(--tks-night) 100%
+  );
+}
+
+.tks-hero-inner {
+  display: flex;
+  /* Keep the page gutters: the hero is a flex row, so don't let this grow. */
+  flex: none;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(100% - 2 * var(--tks-gutter), 1240px);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vh, 2rem) clamp(1.75rem, 5vh, 3.25rem);
+}
+
+.tks-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.tks-hero-main {
+  margin-top: auto;
+}
+
+.tks-hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.tks-hero-kicker {
+  color: var(--tks-glow);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.tks-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--tks-line);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tks-status-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--tks-gold);
+}
+
+.tks-hero-title {
+  font-family: var(--tks-serif);
+  font-size: clamp(2.9rem, 12vw, 10.5rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+.tks-hero-line {
+  display: block;
+  white-space: nowrap;
+}
+
+/* "Tuhan," is the quiet address; the question itself carries the weight. */
+.tks-hero-line:first-child {
+  margin-bottom: 0.1em;
+  color: var(--tks-glow);
+  font-size: 0.5em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.tks-hero-mark {
+  display: inline-block;
+  margin-left: -0.06em;
+  color: var(--tks-gold);
+  font-style: italic;
+  font-weight: 400;
+  text-shadow: 0 0 60px rgba(243, 198, 81, 0.4);
+  transform-origin: 30% 80%;
+}
+
+.tks-hero-sub {
+  max-width: 34rem;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  color: rgba(236, 241, 255, 0.86);
+  font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.tks-hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--tks-line);
+}
+
+.tks-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.75rem;
+}
+
+.tks-facts dt {
+  margin-bottom: 0.3rem;
+  color: var(--tks-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tks-facts dd {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.tks-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ── Questions ────────────────────────────────────────────────────── */
+
+.tks-questions {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(5rem, 12vw, 9rem);
+  isolation: isolate;
+  background: var(--tks-night);
+}
+
+.tks-questions-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.tks-questions-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tks-questions-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--tks-night) 0, rgba(5, 9, 21, 0) 24%, rgba(5, 9, 21, 0) 76%, var(--tks-night) 100%),
+    rgba(5, 9, 21, 0.74);
+}
+
+.tks-questions-list {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.tks-questions-list li {
+  color: var(--tks-glow);
+  font-family: var(--tks-serif);
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.tks-questions-answer {
+  max-width: 17ch;
+  font-family: var(--tks-serif);
+  font-size: clamp(2.1rem, 5.2vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.tks-questions-note {
+  margin-top: 1.5rem;
+  color: var(--tks-muted);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+
+/* Pinned variant: one line at a time, centred in the dark. */
+.tks-pinned .tks-questions {
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  padding-block: 0;
+}
+
+.tks-pinned .tks-questions-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tks-pinned .tks-questions .tks-eyebrow {
+  margin-bottom: 2.5rem;
+}
+
+.tks-pinned .tks-questions-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 38vh;
+}
+
+.tks-pinned .tks-questions-list,
+.tks-pinned .tks-questions-answer {
+  grid-area: 1 / 1;
+}
+
+.tks-pinned .tks-questions-list {
+  width: 100%;
+  margin: 0;
+}
+
+.tks-pinned .tks-questions-list li {
+  grid-area: 1 / 1;
+  color: var(--tks-text);
+  font-size: clamp(2.6rem, 6.2vw, 5.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+/* ── Night: chapter cards ─────────────────────────────────────────── */
+
+.tks-night-header {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.tks-cards {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.tks-card-inner {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--tks-line);
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--tks-panel), var(--tks-indigo));
+  transform-origin: 50% 0;
+}
+
+.tks-card-media {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+
+.tks-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tks-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.tks-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: auto;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--tks-line);
+  color: var(--tks-glow);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tks-card-meta span:first-child {
+  color: var(--tks-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.tks-card-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--tks-night);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Stage ────────────────────────────────────────────────────────── */
+
+.tks-stage {
+  background: linear-gradient(180deg, var(--tks-night) 0, var(--tks-indigo) 28%, var(--tks-indigo) 72%, var(--tks-night) 100%);
+}
+
+.tks-stage-head {
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.tks-stage-title {
+  max-width: 14ch;
+}
+
+.tks-stage-main {
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 3 / 2;
+}
+
+.tks-parallax-img {
+  width: 100%;
+  height: 114%;
+  margin-top: -7%;
+  object-fit: cover;
+}
+
+.tks-stage-grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.tks-stage-facts {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--tks-line);
+}
+
+.tks-stage-facts div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--tks-line);
+}
+
+.tks-stage-facts dt {
+  padding-top: 0.2rem;
+  color: var(--tks-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tks-stage-facts dd {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.tks-stage-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 1rem;
+}
+
+.tks-stage-side figure {
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 4 / 5;
+}
+
+.tks-stage-side figure:last-child {
+  margin-top: 3rem;
+}
+
+.tks-stage-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tks-stage-side figure:first-child img {
+  object-position: 62% 50%;
+}
+
+/* ── Floor: questions from the audience ───────────────────────────── */
+
+.tks-floor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'copy copy'
+    'lead lead'
+    'second third';
+  gap: 0.75rem;
+}
+
+.tks-floor-copy {
+  grid-area: copy;
+  padding-bottom: 1.75rem;
+}
+
+.tks-floor-copy .tks-h2 {
+  margin-bottom: 1.5rem;
+}
+
+.tks-floor-grid figure {
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 3 / 2;
+}
+
+.tks-floor-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tks-floor-lead {
+  grid-area: lead;
+}
+
+.tks-floor-second {
+  grid-area: second;
+}
+
+.tks-floor-third {
+  grid-area: third;
+}
+
+/* ── Crew mosaic ──────────────────────────────────────────────────── */
+
+.tks-crew-head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.tks-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.tks-mosaic li:first-child,
+.tks-mosaic li:last-child {
+  grid-column: span 2;
+}
+
+.tks-mosaic figure {
+  height: 100%;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+
+.tks-mosaic li:last-child figure {
+  aspect-ratio: 2 / 1;
+}
+
+.tks-mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--tks-ease);
+}
+
+.tks-mosaic li:hover img {
+  transform: scale(1.04);
+}
+
+/* ── Gallery ──────────────────────────────────────────────────────── */
+
+.tks-gallery {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.tks-gallery-header {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.tks-gallery-intro {
+  margin-top: 1.25rem;
+}
+
+.tks-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tks-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--tks-line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.tks-filter span {
+  color: var(--tks-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tks-filter:hover {
+  border-color: var(--tks-glow);
+}
+
+.tks-filter[aria-pressed='true'] {
+  border-color: var(--tks-text);
+  background: var(--tks-text);
+  color: var(--tks-night);
+}
+
+.tks-filter[aria-pressed='true'] span {
+  color: rgba(5, 9, 21, 0.6);
+}
+
+.tks-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense;
+  gap: 4px;
+  padding-inline: 4px;
+}
+
+.tks-tile {
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+
+/* Every ninth photo is a feature tile (keep in sync with featureEvery). */
+.tks-tile:nth-child(9n + 1) {
+  grid-column: span 2;
+}
+
+.tks-tile button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.tks-tile button:focus-visible {
+  outline-offset: -4px;
+}
+
+.tks-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s var(--tks-ease);
+}
+
+.tks-tile button:hover img {
+  transform: scale(1.05);
+}
+
+.tks-motion .tks-tile {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s var(--tks-ease);
+}
+
+.tks-motion .tks-tile.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Lightbox ─────────────────────────────────────────────────────── */
+
+.tks-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  overflow: hidden;
+  border: 0;
+  background: rgba(3, 6, 14, 0.97);
+  color: var(--tks-text);
+}
+
+.tks-lightbox:not([open]) {
+  display: none;
+}
+
+.tks-lightbox::backdrop {
+  background: rgba(3, 6, 14, 0.6);
+}
+
+.tks-lightbox-body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 1rem;
+  max-width: 1400px;
+  height: 100%;
+  margin-inline: auto;
+}
+
+.tks-lightbox figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 0.9rem;
+  min-height: 0;
+}
+
+.tks-lightbox figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.tks-lightbox figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  color: var(--tks-muted);
+  font-size: 0.9rem;
+}
+
+.tks-lightbox figcaption span {
+  flex: none;
+  color: var(--tks-gold);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+
+.tks-lightbox-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.tks-lightbox-controls button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--tks-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.tks-lightbox-controls button:hover {
+  border-color: var(--tks-text);
+  background: rgba(236, 241, 255, 0.1);
+}
+
+.tks-lightbox-close {
+  margin-left: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ── Closing: night turns to morning ──────────────────────────────── */
+
+.tks-closing {
+  padding-block: clamp(4rem, 9vw, 8rem) clamp(4rem, 8vw, 7rem);
+  background: linear-gradient(
+    180deg,
+    var(--tks-night) 0,
+    #0f2152 10%,
+    #44609a 19%,
+    #c2c9d6 27%,
+    #f3dcb5 33%,
+    var(--tks-dawn) 41%,
+    var(--tks-dawn) 100%
+  );
+  color: var(--tks-ink);
+}
+
+.tks-closing-media {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 40px 80px -36px rgba(11, 21, 48, 0.55);
+  aspect-ratio: 3 / 2;
+}
+
+.tks-closing-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tks-closing .tks-eyebrow {
+  color: #7a5a14;
+}
+
+.tks-closing-title {
+  max-width: 16ch;
+}
+
+.tks-closing-text {
+  margin-top: 1.5rem;
+  color: rgba(11, 21, 48, 0.74);
+}
+
+.tks-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 2.25rem;
+}
+
+/* ── Footer (stays in daylight) ───────────────────────────────────── */
+
+.tks-footer {
+  padding-block: 0 3rem;
+  background: var(--tks-dawn);
+  color: var(--tks-ink);
+}
+
+.tks-footer-inner {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(11, 21, 48, 0.14);
+}
+
+/* The logo file is light-on-transparent; draw it in ink here. */
+.tks-footer .tks-logo img {
+  filter: brightness(0);
+  opacity: 0.84;
+}
+
+.tks-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.tks-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-underline-offset: 0.35em;
+}
+
+.tks-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.tks-footer-credit {
+  color: rgba(11, 21, 48, 0.68);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.tks-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.tks-footer-copy {
+  color: rgba(11, 21, 48, 0.62);
+  font-size: 0.8rem;
+}
+
+.tks-footer .tks-lang {
+  border-color: rgba(11, 21, 48, 0.2);
+  background: transparent;
+}
+
+.tks-footer .tks-lang button {
+  color: rgba(11, 21, 48, 0.62);
+}
+
+.tks-footer .tks-lang button:hover {
+  color: var(--tks-ink);
+}
+
+.tks-footer .tks-lang button[aria-pressed='true'] {
+  background: var(--tks-ink);
+  color: var(--tks-dawn);
+}
+
+/* ── Larger screens ───────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+  .tks-mosaic {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tks-mosaic li:first-child {
+    grid-row: span 2;
+  }
+
+  .tks-mosaic li:first-child figure {
+    aspect-ratio: auto;
+  }
+
+  .tks-mosaic li:last-child {
+    grid-column: auto;
+  }
+
+  .tks-mosaic li:last-child figure {
+    aspect-ratio: 3 / 2;
+  }
+
+  .tks-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tks-tile:nth-child(9n + 1) {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .tks-stage-main,
+  .tks-closing-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tks-night-header,
+  .tks-crew-head {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+    gap: 4rem;
+  }
+
+  .tks-card-inner {
+    grid-template-columns: 1.35fr 1fr;
+  }
+
+  .tks-card-media {
+    min-height: clamp(22rem, 58vh, 34rem);
+    aspect-ratio: auto;
+  }
+
+  .tks-stage-grid {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+  }
+
+  .tks-floor-grid {
+    grid-template-columns: 1fr 1fr 1.7fr;
+    grid-template-areas:
+      'copy copy lead'
+      'second third lead';
+    gap: 1rem;
+  }
+
+  .tks-floor-copy {
+    padding: 0 3rem 3rem 0;
+  }
+
+  .tks-floor-grid .tks-floor-lead {
+    aspect-ratio: auto;
+  }
+
+  .tks-gallery-header {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .tks-footer-inner {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.5rem 3rem;
+  }
+
+  .tks-footer-inner nav,
+  .tks-footer-meta {
+    justify-self: end;
+  }
+
+  /* Cards stick below the top edge, each a little lower than the last, so
+     the stack stays visible while the next card slides over it. */
+  .tks-pinned .tks-cards {
+    gap: 14vh;
+    padding-bottom: 4vh;
+  }
+
+  .tks-pinned .tks-card {
+    position: sticky;
+    top: calc(9vh + var(--i) * 1.1rem);
+  }
+}
+
+@media (min-width: 1200px) {
+  .tks-gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tks-mosaic li:hover img,
+  .tks-tile button:hover img,
+  .tks-button:hover .tks-arrow,
+  .tks-link:hover .tks-arrow {
+    transform: none;
+  }
+}
