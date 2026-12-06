@@ -14,16 +14,38 @@ test('routing maps home and workshop pages', () => {
   assert.match(app, /<InnerCompassWorkshopPage \/>/);
   assert.match(app, /<PesanCintaHomePage \/>/);
 
+  // The home page is composed from src/components/home and shares its section
+  // components with the standalone /tentang, /tim, /misi and /kegiatan pages.
+  const homeContent = read('./content/pesanCintaHome.ts');
+  const hero = read('./components/home/HomeHero.tsx');
+  const activities = read('./components/home/HomeActivities.tsx');
+  const footer = read('./components/home/HomeFooter.tsx');
+  const motion = read('./components/home/useHomeMotion.ts');
+
   assert.match(home, /homeLocales/);
-  assert.match(home, /\/pesancinta\.png/);
-  assert.match(home, /\/startupglobal\.png/);
-  assert.match(home, /\/g17\.jpeg/);
-  assert.match(home, /#kegiatan/);
-  assert.match(home, /content\.activities\.upcoming\.cta\.href/);
-  assert.match(home, /from 'framer-motion'/);
-  assert.match(home, /heroMarqueePhotos/);
-  assert.match(home, /useReducedMotion/);
-  assert.match(home, /pc-hero-marquee-track/);
+  assert.match(home, /useHomeMotion/);
+  assert.match(home, /<HomeHero[\s\S]*<HomeAbout[\s\S]*<HomeTeam[\s\S]*<HomeMissions[\s\S]*<HomeActivities[\s\S]*<HomeFooter/);
+  assert.match(home, /export function PesanCintaSectionPage/);
+  assert.match(hero, /id="utama"/);
+  assert.match(homeContent, /href: '#kegiatan'/);
+  assert.match(homeContent, /\/home\/g17-lg\.webp/);
+  assert.match(activities, /activities\.upcoming\.cta\?\.href/);
+  assert.match(footer, /\/home\/startupglobal\.png/);
+  assert.doesNotMatch(home, /framer-motion/);
+
+  // One smooth-scroll engine, switched off together with every pinned scene
+  // when the visitor prefers reduced motion.
+  assert.match(motion, /from 'lenis'/);
+  assert.match(motion, /prefers-reduced-motion: reduce/);
+  assert.match(motion, /prefers-reduced-motion: no-preference/);
+  assert.match(motion, /revertOnUpdate: true/);
+  assert.doesNotMatch(motion, /locomotive/i);
+  assert.match(activities, /IntersectionObserver/);
+
+  for (const asset of [...homeContent.matchAll(/'(\/home\/[^']+-lg\.webp)'/g)].map((match) => match[1])) {
+    assert.ok(exists(`../public${asset}`), `missing ${asset}`);
+    assert.ok(exists(`../public${asset.replace('-lg.webp', '-sm.webp')}`), `missing small variant of ${asset}`);
+  }
 
   // Hero stays first and ContactFooter last; the middle sections render from a
   // data-driven registry ordered/filtered by data.layout (formerly sectionLayout in innerCompass.json).
@@ -117,11 +139,14 @@ test('both landing pages use the brighter shared ocean palette and workshop typo
 
   assert.match(styles, /--color-page: #1b5878/);
   assert.match(styles, /--color-page-deep: #0d3c59/);
-  assert.match(styles, /\.pesan-cinta-page \{[\s\S]*font-family: var\(--font-sans\)/);
-  assert.match(styles, /\.pc-hero h1,[\s\S]*font-family: var\(--font-serif\)/);
-  assert.match(styles, /\.pc-logo-pesan \{[\s\S]*width: 4\.5rem/);
-  assert.match(styles, /\.pc-logo-startup \{[\s\S]*width: 3\.5rem/);
-  assert.match(styles, /\.pc-footer-logo \{[\s\S]*width: 6\.5rem/);
+  // The home page keeps its own stylesheet next to its components.
+  const homeStyles = read('./components/home/home.css');
+  assert.match(homeStyles, /\.pesan-cinta-page \{[\s\S]*font-family: var\(--font-sans\)/);
+  assert.match(homeStyles, /\.pc-hero h1,[\s\S]*font-family: var\(--font-serif\)/);
+  assert.match(homeStyles, /--pc-deep: var\(--color-page-deep/);
+  assert.match(homeStyles, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(homeStyles, /\.is-offscreen \.pc-postcards-track \{\s*animation-play-state: paused/);
+  assert.doesNotMatch(styles, /\.pc-hero/);
   assert.doesNotMatch(main, /fontsource-variable\/manrope/);
 });
 
