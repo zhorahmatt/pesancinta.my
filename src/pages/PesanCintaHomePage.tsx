@@ -84,11 +84,8 @@ const sectionComponents: Record<HomeSectionKey, (props: SectionProps) => React.J
 };
 
 export function PesanCintaHomePage() {
+  // The home page keeps the descriptive <title> written in index.html.
   const { locale, setLocale, rootRef, handleMenuChange, content } = useHomePage();
-
-  useEffect(() => {
-    document.title = homeTitle;
-  }, []);
 
   return (
     <div className="pesan-cinta-page" ref={rootRef}>

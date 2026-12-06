@@ -1,0 +1,7 @@
+# Pesan Cinta — https://pesancinta.my
+# Every crawler, including AI search and answer engines, may read the public pages.
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://pesancinta.my/sitemap.xml

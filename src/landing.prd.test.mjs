@@ -502,8 +502,8 @@ test('workshop landing page content matches the Batch 5 Bali and Batch 6 Makassa
   const viteConfig = read('../vite.config.ts');
   const vercelConfig = read('../vercel.json');
 
-  assert.match(homeHtml, /<title>Pesan Cinta<\/title>/);
-  assert.match(homeHtml, /og:title" content="Pesan Cinta"/);
+  assert.match(homeHtml, /<title>Pesan Cinta — Ruang untuk Pulang ke Diri Sendiri<\/title>/);
+  assert.match(homeHtml, /og:title" content="Pesan Cinta — Ruang untuk Pulang ke Diri Sendiri"/);
   assert.match(workshopHtml, /<title>The Inner Compass Batch 5 Bali &amp; Batch 6 Makassar<\/title>/);
   assert.match(workshopHtml, /og:title" content="The Inner Compass Batch 5 Bali &amp; Batch 6 Makassar"/);
   assert.match(workshopHtml, /og:image" content="https:\/\/pesancinta\.my\/uploads\/ticw-batch-5-bali-2027\.jpeg"/);
@@ -631,4 +631,65 @@ test('workshop landing page adds animated testimonials section with participant 
   assert.match(column, /export type Testimonial/);
   assert.match(column, /repeat: Infinity/);
   assert.match(column, /from 'framer-motion'/);
+});
+
+test('public pages carry search, sharing and AI-crawler metadata', () => {
+  const site = 'https://pesancinta.my';
+  const entries = {
+    '../index.html': `${site}/`,
+    '../the-inner-compass-workshop/index.html': `${site}/the-inner-compass-workshop`,
+    '../disconnect-to-reconnect/index.html': `${site}/disconnect-to-reconnect`,
+    '../tuhan-kenapa-saya/index.html': `${site}/tuhan-kenapa-saya`,
+  };
+
+  for (const [file, url] of Object.entries(entries)) {
+    const html = read(file);
+    assert.equal(html.match(/<title>/g)?.length, 1, `${file} has one title`);
+    assert.ok(html.includes(`<link rel="canonical" href="${url}" />`), `${file} canonical`);
+    assert.ok(html.includes(`property="og:url" content="${url}"`), `${file} og:url`);
+    assert.match(html, /name="robots" content="index, follow/);
+    assert.match(html, /property="og:site_name" content="Pesan Cinta"/);
+    assert.match(html, /rel="icon" href="\/favicon\.ico"/);
+    assert.match(html, /rel="apple-touch-icon" href="\/apple-touch-icon\.png"/);
+    // Social platforms need absolute image URLs.
+    assert.match(html, /property="og:image" content="https:\/\/pesancinta\.my\//);
+    assert.match(html, /name="twitter:image" content="https:\/\/pesancinta\.my\//);
+    // The static copy is injected into this exact empty root at build time.
+    assert.ok(html.includes('<div id="root"></div>'), `${file} keeps an empty root`);
+  }
+
+  // The home share image is the evergreen brand card, not an event poster.
+  const homeHtml = read('../index.html');
+  assert.match(homeHtml, /property="og:image" content="https:\/\/pesancinta\.my\/og\.jpg"/);
+  assert.doesNotMatch(homeHtml, /g17\.jpeg/);
+  for (const asset of ['og.jpg', 'favicon.ico', 'icon-192.png', 'apple-touch-icon.png', 'logo-pesan-cinta.png']) {
+    assert.ok(existsSync(new URL(`../public/${asset}`, import.meta.url)), `${asset} exists`);
+  }
+
+  const robots = read('../public/robots.txt');
+  assert.match(robots, /User-agent: \*\nAllow: \/\nDisallow: \/admin/);
+  assert.match(robots, /Sitemap: https:\/\/pesancinta\.my\/sitemap\.xml/);
+
+  const sitemap = read('../public/sitemap.xml');
+  for (const url of Object.values(entries)) {
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `sitemap lists ${url}`);
+  }
+
+  // Structured data and the crawlable copy come from the page content itself.
+  const seo = read('./seo/staticPages.ts');
+  const viteConfig = read('../vite.config.ts');
+  assert.match(seo, /from '\.\.\/content\/pesanCintaHome'/);
+  assert.match(seo, /from '\.\.\/content\/landing'/);
+  assert.match(seo, /'@type': 'Organization'/);
+  assert.match(seo, /'@type': 'Event'/);
+  assert.match(seo, /\.js \.static-content\{display:none\}/);
+  for (const file of Object.keys(entries)) {
+    assert.ok(seo.includes(`'${file.replace('../', '')}':`), `static page for ${file}`);
+  }
+  assert.match(viteConfig, /staticSeo\(\)/);
+  assert.match(viteConfig, /fileName: 'llms\.txt'/);
+
+  // The home page must not replace its descriptive title at runtime.
+  const homePage = read('./pages/PesanCintaHomePage.tsx');
+  assert.doesNotMatch(homePage, /document\.title = homeTitle;/);
 });
