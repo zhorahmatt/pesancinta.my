@@ -14,7 +14,11 @@ const revealStart = 'top 86%';
 // Resting position of the hero spotlight: the lit stage screen in the photo.
 const spotlightHome = { x: 50, y: 34 };
 
-type Conditions = { motion: boolean; desktop: boolean; fine: boolean };
+// On phones the address bar slides in and out while scrolling, which resizes
+// the viewport. Re-measuring on every one of those would make pinned scenes jump.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+type Conditions = { motion: boolean; desktop: boolean; compact: boolean; fine: boolean };
 
 /**
  * Owns all motion for the "Tuhan, Kenapa Saya?" page:
@@ -74,10 +78,16 @@ export function useTksMotion(root: RefObject<HTMLElement | null>, locale: string
         {
           motion: '(prefers-reduced-motion: no-preference)',
           desktop: '(min-width: 1024px) and (min-height: 640px)',
+          // Phones and portrait tablets get the pinned scenes too, in a
+          // one-column layout. `device-height` does not change when the
+          // address bar moves, so a phone never flips layouts mid-scroll;
+          // very short screens and landscape phones keep the stacked page.
+          compact: '(max-width: 1023.98px) and (orientation: portrait) and (min-height: 560px) and (min-device-height: 700px)',
           fine: '(hover: hover) and (pointer: fine)',
         },
         (context) => {
-          const { motion, desktop, fine } = context.conditions as Conditions;
+          const { motion, desktop, compact, fine } = context.conditions as Conditions;
+          const pinned = desktop || compact;
           if (!motion) return;
 
           const cleanups: (() => void)[] = [];
@@ -85,8 +95,9 @@ export function useTksMotion(root: RefObject<HTMLElement | null>, locale: string
           // Pinned and stacked layouts are gated on these classes so the page
           // stays a plain stacked document whenever motion is off.
           el.classList.add('tks-motion');
-          if (desktop) el.classList.add('tks-pinned');
-          cleanups.push(() => el.classList.remove('tks-motion', 'tks-pinned'));
+          if (pinned) el.classList.add('tks-pinned');
+          if (compact) el.classList.add('tks-compact');
+          cleanups.push(() => el.classList.remove('tks-motion', 'tks-pinned', 'tks-compact'));
 
           // Generic reveals, applied one section at a time in page order so
           // triggers after a pinned scene are measured with its spacing. They
@@ -227,21 +238,27 @@ export function useTksMotion(root: RefObject<HTMLElement | null>, locale: string
 
           // ── Questions: asked one at a time in the dark, then answered ──
           const questions = q('[data-questions]')[0];
-          if (questions && desktop) {
+          if (questions && pinned) {
             const items = q('[data-question]');
             const answer = q('[data-questions-answer]')[0];
             const note = q('[data-questions-note]')[0];
             const last = items.length - 1;
 
-            gsap.set(items.slice(1), { autoAlpha: 0, y: 36, filter: 'blur(8px)' });
-            gsap.set([answer, note], { autoAlpha: 0, y: 36 });
+            // Large type is blurred only where there is GPU headroom for it;
+            // on phones the questions simply fade and lift.
+            const away = compact ? {} : { filter: 'blur(8px)' };
+            const near = compact ? {} : { filter: 'blur(0px)' };
+            const lift = compact ? 26 : 36;
+
+            gsap.set(items.slice(1), { autoAlpha: 0, y: lift, ...away });
+            gsap.set([answer, note], { autoAlpha: 0, y: lift });
 
             const timeline = gsap.timeline({
               defaults: { ease: 'none' },
               scrollTrigger: {
                 trigger: questions,
                 start: 'top top',
-                end: () => `+=${(items.length + 0.9) * window.innerHeight * 0.62}`,
+                end: () => `+=${(items.length + 0.9) * window.innerHeight * (compact ? 0.5 : 0.62)}`,
                 scrub: 0.9,
                 pin: true,
                 anticipatePin: 1,
@@ -255,12 +272,12 @@ export function useTksMotion(root: RefObject<HTMLElement | null>, locale: string
               if (index === 0) return;
               const at = index - 1;
               timeline
-                .to(items[index - 1], { autoAlpha: 0, y: -36, filter: 'blur(8px)', duration: 0.3 }, at + 0.35)
-                .to(item, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.35 }, at + 0.6);
+                .to(items[index - 1], { autoAlpha: 0, y: -lift, ...away, duration: 0.3 }, at + 0.35)
+                .to(item, { autoAlpha: 1, y: 0, ...near, duration: 0.35 }, at + 0.6);
             });
 
             timeline
-              .to(items[last], { autoAlpha: 0, y: -36, filter: 'blur(8px)', duration: 0.3 }, last + 0.35)
+              .to(items[last], { autoAlpha: 0, y: -lift, ...away, duration: 0.3 }, last + 0.35)
               .to(answer, { autoAlpha: 1, y: 0, duration: 0.4 }, last + 0.6)
               .to(note, { autoAlpha: 1, y: 0, duration: 0.3 }, last + 1.05)
               // The hall gets a little brighter as the answer arrives.
@@ -274,7 +291,7 @@ export function useTksMotion(root: RefObject<HTMLElement | null>, locale: string
           // ── Night: chapter cards stack on top of each other ────────────
           revealWithin(q('[data-night-header]')[0]);
           const cards = q('[data-card]');
-          if (cards.length && desktop) {
+          if (cards.length && pinned) {
             cards.forEach((card, index) => {
               const next = cards[index + 1];
               if (!next) return;

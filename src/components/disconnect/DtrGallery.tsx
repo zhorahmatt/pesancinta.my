@@ -11,8 +11,9 @@ import { ArrowIcon, DtrImage, Eyebrow, SplitWords } from './primitives';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-// Natively swipeable row. On large screens with motion enabled, vertical
-// scroll drives the rail sideways instead (see the faces scene in useDtrMotion).
+// Natively swipeable row. Where the pinned scenes run (large screens, phones
+// and portrait tablets with motion enabled), vertical scroll drives the rail
+// sideways instead (see the faces scene in useDtrMotion).
 export function DtrFaces({ content }: { content: DtrContent['faces'] }) {
   return (
     <section className="dtr-section dtr-faces" data-faces aria-labelledby="dtr-faces-title">

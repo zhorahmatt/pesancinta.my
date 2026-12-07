@@ -580,6 +580,34 @@
   letter-spacing: -0.02em;
 }
 
+/* Phones and portrait tablets: the same scene in a narrower column. The
+   section spans the largest viewport, so the photo still covers the screen
+   once the address bar slides away, while the text stays centred in the part
+   that is visible when the bar is showing. */
+.tks-pinned.tks-compact .tks-questions {
+  height: 100lvh;
+  padding-bottom: calc(100lvh - 100svh);
+}
+
+.tks-pinned.tks-compact .tks-questions .tks-eyebrow {
+  margin-bottom: 1.75rem;
+}
+
+.tks-pinned.tks-compact .tks-questions-stage {
+  min-height: 34svh;
+}
+
+.tks-pinned.tks-compact .tks-questions-list li {
+  font-size: clamp(2.1rem, 9.6vw, 4.6rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.tks-pinned.tks-compact .tks-questions-answer {
+  max-width: 15ch;
+  font-size: clamp(2.05rem, 8.6vw, 4.2rem);
+}
+
 /* ── Night: chapter cards ─────────────────────────────────────────── */
 
 .tks-night-header {
@@ -1265,6 +1293,29 @@
     position: sticky;
     top: calc(9vh + var(--i) * 1.1rem);
   }
+}
+
+/* The same stack on phones and portrait tablets. A sticky card that is
+   taller than the screen could never be read to the end, so each card is
+   sized from the viewport and its photo takes whatever height is left. */
+.tks-pinned.tks-compact .tks-cards {
+  gap: 12svh;
+  padding-bottom: 3svh;
+}
+
+.tks-pinned.tks-compact .tks-card {
+  position: sticky;
+  top: calc(1.25rem + var(--i) * 0.7rem);
+}
+
+.tks-pinned.tks-compact .tks-card-inner {
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: min(38rem, 100svh - 6.5rem);
+}
+
+.tks-pinned.tks-compact .tks-card-media {
+  min-height: 0;
+  aspect-ratio: auto;
 }
 
 @media (min-width: 1200px) {

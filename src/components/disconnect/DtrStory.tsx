@@ -28,9 +28,10 @@ export function DtrManifesto({ content }: { content: DtrContent['manifesto'] }) 
   );
 }
 
-// On large screens with motion enabled this becomes one pinned frame whose
-// photo and text change per chapter (see `.dtr-pinned` in disconnect.css and
-// the story timeline in useDtrMotion). Everywhere else it is a plain list.
+// With motion enabled this becomes one pinned frame whose photo and text
+// change per chapter: two columns on large screens, one column on phones and
+// portrait tablets (see `.dtr-pinned` in disconnect.css and the story timeline
+// in useDtrMotion). Everywhere else it is a plain list.
 export function DtrStory({ content }: { content: DtrContent['story'] }) {
   const total = content.chapters.length;
 

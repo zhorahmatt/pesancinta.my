@@ -651,6 +651,93 @@
   }
 }
 
+/* The same pinned scene on phones and portrait tablets, as one column: the
+   shared photo frame on top, the shared text under it. The section spans the
+   largest viewport so nothing shows below it once the address bar slides
+   away; the extra bottom padding keeps the content inside the part that is
+   visible while the bar is showing. */
+.dtr-pinned.dtr-compact .dtr-story {
+  height: 100lvh;
+  padding-block: clamp(1.5rem, 4svh, 2.75rem) calc(100lvh - 100svh + clamp(1.25rem, 3svh, 2rem));
+}
+
+.dtr-pinned.dtr-compact .dtr-story-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dtr-pinned.dtr-compact .dtr-story-header .dtr-eyebrow {
+  margin-bottom: 0.85rem;
+}
+
+.dtr-pinned.dtr-compact .dtr-story-header .dtr-h2 {
+  font-size: clamp(1.7rem, 7.2vw, 3.2rem);
+}
+
+.dtr-pinned.dtr-compact .dtr-story-list {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'frame'
+    'text';
+  gap: clamp(1rem, 2.6svh, 1.75rem);
+  min-height: 0;
+  margin-top: clamp(1rem, 2.6svh, 1.75rem);
+}
+
+.dtr-pinned.dtr-compact .dtr-story-item {
+  display: contents;
+}
+
+/* The frame takes the height that is left, but never grows so tall that the
+   landscape photos would be cropped to a portrait. Any spare room goes above
+   it, so the photo and its text always read as one block. */
+.dtr-pinned.dtr-compact .dtr-story-shot,
+.dtr-pinned.dtr-compact .dtr-story-item:nth-child(even) .dtr-story-shot {
+  grid-area: frame;
+  order: 0;
+  align-self: end;
+  width: 100%;
+  height: 100%;
+  max-height: 80vw;
+  aspect-ratio: auto;
+}
+
+.dtr-pinned.dtr-compact .dtr-story-step {
+  grid-area: text;
+  align-self: start;
+}
+
+.dtr-pinned.dtr-compact .dtr-story-count {
+  margin-bottom: 0.7rem;
+}
+
+.dtr-pinned.dtr-compact .dtr-story-step .dtr-h3 {
+  font-size: clamp(1.6rem, 6.4vw, 2.75rem);
+}
+
+.dtr-pinned.dtr-compact .dtr-story-step .dtr-body {
+  margin-top: 0.7rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.dtr-pinned.dtr-compact .dtr-story-progress {
+  display: block;
+  height: 2px;
+  margin-top: clamp(1rem, 2.6svh, 1.75rem);
+  background: var(--dtr-line);
+}
+
+.dtr-pinned.dtr-compact .dtr-story-progress span {
+  display: block;
+  height: 100%;
+  background: var(--dtr-gold);
+  transform-origin: left center;
+}
+
 /* ── Stage ────────────────────────────────────────────────────────────── */
 
 .dtr-stage-head {
@@ -869,6 +956,46 @@
   .dtr-pinned .dtr-face {
     width: calc(min(56svh, 34rem) * 2 / 3);
   }
+}
+
+/* Phones and portrait tablets: the row is pinned and vertical scroll moves it
+   sideways, exactly like the large-screen scene. */
+.dtr-pinned.dtr-compact .dtr-faces {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100lvh;
+  padding-block: clamp(1.5rem, 4svh, 3rem) calc(100lvh - 100svh + clamp(1.5rem, 4svh, 3rem));
+}
+
+.dtr-pinned.dtr-compact .dtr-faces-header {
+  gap: 0.9rem;
+  margin-bottom: clamp(1.25rem, 3.5svh, 2.25rem);
+}
+
+.dtr-pinned.dtr-compact .dtr-faces-header .dtr-h2 {
+  font-size: clamp(2rem, 8.4vw, 3.6rem);
+}
+
+.dtr-pinned.dtr-compact .dtr-faces-hint {
+  display: none;
+}
+
+.dtr-pinned.dtr-compact .dtr-faces-track {
+  overflow: hidden;
+}
+
+.dtr-pinned.dtr-compact .dtr-faces-rail {
+  will-change: transform;
+}
+
+/* Card height follows the viewport so the header and the whole row fit. */
+.dtr-pinned.dtr-compact .dtr-face {
+  width: calc(min(46svh, 32rem) * 2 / 3);
+}
+
+.dtr-pinned.dtr-compact .dtr-face:nth-child(even) {
+  margin-top: clamp(0.75rem, 2.4svh, 1.5rem);
 }
 
 /* ── Gallery ──────────────────────────────────────────────────────────── */

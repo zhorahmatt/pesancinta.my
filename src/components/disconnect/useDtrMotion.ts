@@ -11,7 +11,11 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const ease = 'power4.out';
 const revealStart = 'top 86%';
 
-type Conditions = { motion: boolean; desktop: boolean; fine: boolean };
+// On phones the address bar slides in and out while scrolling, which resizes
+// the viewport. Re-measuring on every one of those would make pinned scenes jump.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+type Conditions = { motion: boolean; desktop: boolean; compact: boolean; fine: boolean };
 
 /**
  * Owns all motion for the Disconnect to Reconnect page:
@@ -71,10 +75,16 @@ export function useDtrMotion(root: RefObject<HTMLElement | null>, locale: string
         {
           motion: '(prefers-reduced-motion: no-preference)',
           desktop: '(min-width: 1024px)',
+          // Phones and portrait tablets get the pinned scenes too, in a
+          // one-column layout. `device-height` does not change when the
+          // address bar moves, so a phone never flips layouts mid-scroll;
+          // very short screens and landscape phones keep the stacked page.
+          compact: '(max-width: 1023.98px) and (orientation: portrait) and (min-height: 560px) and (min-device-height: 700px)',
           fine: '(hover: hover) and (pointer: fine)',
         },
         (context) => {
-          const { motion, desktop, fine } = context.conditions as Conditions;
+          const { motion, desktop, compact, fine } = context.conditions as Conditions;
+          const pinned = desktop || compact;
           if (!motion) return;
 
           const cleanups: (() => void)[] = [];
@@ -82,8 +92,9 @@ export function useDtrMotion(root: RefObject<HTMLElement | null>, locale: string
           // Layout switches for pinned scenes are gated on these classes so the
           // page stays a plain stacked document whenever motion is off.
           el.classList.add('dtr-motion');
-          if (desktop) el.classList.add('dtr-pinned');
-          cleanups.push(() => el.classList.remove('dtr-motion', 'dtr-pinned'));
+          if (pinned) el.classList.add('dtr-pinned');
+          if (compact) el.classList.add('dtr-compact');
+          cleanups.push(() => el.classList.remove('dtr-motion', 'dtr-pinned', 'dtr-compact'));
 
           // Generic reveals, applied one section at a time (in page order) so
           // ScrollTriggers after a pinned scene are measured with its spacing.
@@ -245,13 +256,16 @@ export function useDtrMotion(root: RefObject<HTMLElement | null>, locale: string
           // ── Story: one pinned frame, five chapters ─────────────────────
           const story = q('[data-story]')[0];
           revealWithin(q('[data-story-header]')[0]);
-          if (story && desktop) {
+          if (story && pinned) {
             const steps = q('[data-story-step]');
             const shots = q('[data-story-shot]');
             const markers = q('[data-story-marker]');
             const last = steps.length - 1;
 
-            gsap.set(steps.slice(1), { autoAlpha: 0, y: 44 });
+            // The text column sits under the photo on phones, so it travels less.
+            const lift = compact ? 24 : 44;
+
+            gsap.set(steps.slice(1), { autoAlpha: 0, y: lift });
             gsap.set(shots.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
             gsap.set(markers.slice(1), { opacity: 0.32 });
 
@@ -260,7 +274,7 @@ export function useDtrMotion(root: RefObject<HTMLElement | null>, locale: string
               scrollTrigger: {
                 trigger: story,
                 start: 'top top',
-                end: () => `+=${(last + 0.5) * window.innerHeight * 0.85}`,
+                end: () => `+=${(last + 0.5) * window.innerHeight * (compact ? 0.62 : 0.85)}`,
                 scrub: 1,
                 pin: true,
                 anticipatePin: 1,
@@ -280,7 +294,7 @@ export function useDtrMotion(root: RefObject<HTMLElement | null>, locale: string
               // first half, the second half is a rest so the text can be read.
               timeline
                 .addLabel(`chapter-${index + 1}`, at)
-                .to(steps[index - 1], { autoAlpha: 0, y: -44, duration: 0.22 }, at)
+                .to(steps[index - 1], { autoAlpha: 0, y: -lift, duration: 0.22 }, at)
                 .to(shots[index], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5 }, at)
                 .to(markers[index - 1], { opacity: 0.32, duration: 0.2 }, at + 0.18)
                 .to(markers[index], { opacity: 1, duration: 0.2 }, at + 0.18)
@@ -305,7 +319,7 @@ export function useDtrMotion(root: RefObject<HTMLElement | null>, locale: string
           const track = q('[data-faces-track]')[0];
           revealWithin(q('[data-faces-header]')[0]);
           const rail = q('[data-faces-rail]')[0];
-          if (faces && track && rail && desktop) {
+          if (faces && track && rail && pinned) {
             const distance = () => Math.max(0, rail.scrollWidth - track.clientWidth);
 
             gsap.to(rail, {
@@ -314,7 +328,9 @@ export function useDtrMotion(root: RefObject<HTMLElement | null>, locale: string
               scrollTrigger: {
                 trigger: faces,
                 start: 'top top',
-                end: () => `+=${distance()}`,
+                // A thumb covers less ground per swipe than a wheel, so the
+                // rail moves a little faster than the page on phones.
+                end: () => `+=${distance() * (compact ? 0.8 : 1)}`,
                 scrub: 1,
                 pin: true,
                 anticipatePin: 1,
